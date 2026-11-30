@@ -2,13 +2,13 @@
 
 @layer base {
   :root {
-    --bg-concrete: #efece4;
-    --bg-concrete-card: #f7f5ef;
-    --bg-tile-grey: #e8e7e2;
+    --bg-concrete: #e9e7e2;
+    --bg-concrete-deep: #d8d6d0;
+    --bg-tile-grey: #e6e4df;
     --olive-primary: #4a5a2a;
-    --olive-dark: #2f3a1c;
-    --charcoal-text: #1f231b;
-    --charcoal-muted: #565b50;
+    --olive-dark: #3f4a22;
+    --charcoal-text: #222222;
+    --charcoal-muted: #5a5a55;
   }
 
   html {
@@ -21,21 +21,42 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #efece4;
+    background-color: #e9e7e2;
     background-image:
-      radial-gradient(rgba(47, 58, 28, 0.045) 1px, transparent 0),
-      radial-gradient(rgba(31, 35, 27, 0.03) 1px, transparent 0),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(215, 210, 198, 0.18) 100%);
-    background-size: 28px 28px, 19px 19px, 100% 100%;
-    background-position: 0 0, 9px 11px, 0 0;
+      radial-gradient(ellipse at 12% 18%, rgba(216, 214, 208, 0.72) 0%, transparent 52%),
+      radial-gradient(ellipse at 88% 76%, rgba(196, 193, 185, 0.45) 0%, transparent 55%),
+      radial-gradient(rgba(34, 34, 34, 0.065) 0.8px, transparent 0.8px),
+      radial-gradient(rgba(63, 74, 34, 0.045) 1px, transparent 1px),
+      linear-gradient(180deg, #eceae5 0%, #e4e2dc 50%, #dcdad3 100%);
+    background-size: 100% 100%, 100% 100%, 24px 24px, 37px 37px, 100% 100%;
+    background-position: 0 0, 0 0, 0 0, 11px 17px, 0 0;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
 }
 
 .concrete-surface {
-  background-color: #efece4;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  position: relative;
+  background-color: #e9e7e2;
+  background-image:
+    radial-gradient(circle at 0% 50%, rgba(185, 182, 174, 0.35) 0%, transparent 28%),
+    radial-gradient(circle at 100% 50%, rgba(185, 182, 174, 0.35) 0%, transparent 28%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='plaster'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23plaster)' opacity='0.075'/%3E%3C/svg%3E");
+}
+
+.concrete-strip {
+  background-color: #e3e1db;
+  background-image:
+    linear-gradient(90deg, rgba(168, 165, 157, 0.25) 0%, transparent 8%, transparent 92%, rgba(168, 165, 157, 0.25) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='strip'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23strip)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.olive-grunge-footer {
+  background-color: #3f4a22;
+  background-image:
+    linear-gradient(180deg, rgba(22, 26, 12, 0.32) 0%, transparent 18%, transparent 82%, rgba(22, 26, 12, 0.36) 100%),
+    linear-gradient(90deg, rgba(20, 24, 10, 0.28) 0%, transparent 10%, transparent 90%, rgba(20, 24, 10, 0.28) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='scratch'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23scratch)' opacity='0.11'/%3E%3C/svg%3E");
 }
 
 .tabular-nums {
@@ -50,4 +71,3 @@
     scroll-behavior: auto !important;
   }
 }
-

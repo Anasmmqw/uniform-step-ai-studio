@@ -21,15 +21,22 @@ export interface ProductItem {
   isDark: boolean;
 }
 
+export type WallVariant = 'concrete-grey' | 'olive-green' | 'dark-green-grey';
+export type RailType = 'wood' | 'metal';
+
 export interface CategoryItem {
   slug: string;
   nameAr: string;
   subtitleAr: string;
+  shortSubtitleAr: string;
   seoTitleAr: string;
   seoDescAr: string;
   fabricSpecAr: string;
   sizesAr: string;
+  specificFilterLabel: string;
   garmentType: GarmentType;
+  wallVariant: WallVariant;
+  railType: RailType;
   heroImage: string;
   products: ProductItem[];
 }
@@ -49,11 +56,15 @@ export const CATEGORIES: CategoryItem[] = [
     slug: 'polo-shirts',
     nameAr: 'تيشيرتات بولو',
     subtitleAr: 'تصميم عملي بياقة متماسكة وخامة بيكيه مريحة للاستخدام اليومي للشركات والفرق الميدانية.',
+    shortSubtitleAr: 'تشكيلة بولو بيكيه قطن ثابت الألوان · ٨ درجات للشركات والمصانع',
     seoTitleAr: 'تيشيرتات بولو موحدة | يونيفورم ستيب — Uniform Step',
     seoDescAr: 'تشكيلة تيشيرتات بولو لليونيفورم بألوان عنابي، أخضر غامق، بيج، رمادي، أزرق، أسود، رصاصي وخاكي زيتي بخامات قطن بيكيه عالية الجودة.',
     fabricSpecAr: 'قطن بيكيه ٢٢٠ جم/م² معالج ضد الانكماش وثبات ألوان عالي',
     sizesAr: 'S · M · L · XL · 2XL · 3XL',
+    specificFilterLabel: 'بولو',
     garmentType: 'polo',
+    wallVariant: 'concrete-grey',
+    railType: 'wood',
     heroImage: HERO_IMAGES.atelier,
     products: [
       {
@@ -134,11 +145,15 @@ export const CATEGORIES: CategoryItem[] = [
     slug: 'round-neck-tshirts',
     nameAr: 'تيشيرتات راوند',
     subtitleAr: 'تيشيرتات قطنية مرنة برقبة دائرية مريحة مثالية للمصانع والفعاليات وفرق التشغيل.',
+    shortSubtitleAr: 'قطن جيرسي ممشط ١٠٠٪ مريح ومرن للاستخدام اليومي والتشغيل',
     seoTitleAr: 'تيشيرتات راوند موحدة | يونيفورم ستيب — Uniform Step',
     seoDescAr: 'تيشيرتات راوند قطنية عالية التحمل لليونيفورم بألوان متعددة: عنابي، أخضر غامق، أوف وايت، رمادي غامق، أزرق نيلي، أسود، رمادي وأخضر زيتي.',
     fabricSpecAr: 'جيرسي قطن ١٠٠٪ ممشط ١٩٠ جم/م² ناعم التهوية',
     sizesAr: 'S · M · L · XL · 2XL · 3XL',
+    specificFilterLabel: 'راوند',
     garmentType: 'round',
+    wallVariant: 'olive-green',
+    railType: 'metal',
     heroImage: HERO_IMAGES.atelier,
     products: [
       {
@@ -219,11 +234,15 @@ export const CATEGORIES: CategoryItem[] = [
     slug: 'shirts',
     nameAr: 'قمصان',
     subtitleAr: 'قمصان عمل رسمية وتنفيذية بقصات متقنة تناسب الإدارات والاستقبال والضيافة.',
+    shortSubtitleAr: 'قمصان أوكسفورد رسمية وتنفيذية للإدارات والاستقبال والضيافة',
     seoTitleAr: 'قمصان يونيفورم رسمية وميدانية | يونيفورم ستيب — Uniform Step',
     seoDescAr: 'قمصان يونيفورم بألوان زيتي، أزرق سماوي، رمادي غامق، أبيض، كحلي، أسود، بيج ورمادي فاتح بقصات رجالي ونسائي.',
     fabricSpecAr: 'بويل أوكسفورد مخلوط (٦٥٪ قطن / ٣٥٪ بوليستر) سهل الكي',
     sizesAr: 'S · M · L · XL · 2XL · 3XL',
+    specificFilterLabel: 'قميص',
     garmentType: 'shirt',
+    wallVariant: 'dark-green-grey',
+    railType: 'wood',
     heroImage: HERO_IMAGES.corporate,
     products: [
       {
@@ -304,11 +323,15 @@ export const CATEGORIES: CategoryItem[] = [
     slug: 'caps',
     nameAr: 'كابات',
     subtitleAr: 'كابات تويل متماسكة من ٦ ألواح مثالية لتطريز شعارات الشركات وفرق التوزيع.',
+    shortSubtitleAr: 'كابات تويل ٦ ألواح مجهزة للتطريز الاحترافي لشعارات الشركات',
     seoTitleAr: 'كابات يونيفورم قابلة للتطريز | يونيفورم ستيب — Uniform Step',
     seoDescAr: 'كابات موحدة للعمل والترويج بألوان بيج، أسود، كحلي، زيتي، رمادي غامق، عنابي، أبيض ورمادي من خامة تويل قطنية.',
     fabricSpecAr: 'تويل قطن ١٠٠٪ ثقيل الوزن ٢٨٠ جم/م² مع إبزيم ضبط معدني',
     sizesAr: 'مقاس موحد قابل للتعديل',
+    specificFilterLabel: 'كاب',
     garmentType: 'cap',
+    wallVariant: 'concrete-grey',
+    railType: 'metal',
     heroImage: HERO_IMAGES.corporate,
     products: [
       {
@@ -389,11 +412,15 @@ export const CATEGORIES: CategoryItem[] = [
     slug: 'chef-jackets',
     nameAr: 'جواكيت الشيف',
     subtitleAr: 'جواكيت مطابخ احترافية مزدوجة الصدر مقاومة للحرارة والبقع لمطاعم وفنادق الدرجة الأولى.',
+    shortSubtitleAr: 'جواكيت مطابخ وفنادق مزدوجة الصدر مقاومة للحرارة والغسيل',
     seoTitleAr: 'جواكيت الشيف والضيافة | يونيفورم ستيب — Uniform Step',
     seoDescAr: 'جواكيت شيف احترافية بألوان أبيض، زيتي، أسود، رمادي، رمادي غامق، بيج، أبيض بيبايب وكحلي بخامات جابردين عالية التحمل.',
     fabricSpecAr: 'جابردين مخلوط ٢٣٥ جم/م² مقاوم للحرارة والغسيل المتكرر',
     sizesAr: 'S · M · L · XL · 2XL · 3XL',
+    specificFilterLabel: 'جاكيت',
     garmentType: 'chef',
+    wallVariant: 'dark-green-grey',
+    railType: 'metal',
     heroImage: HERO_IMAGES.industrial,
     products: [
       {
@@ -475,11 +502,15 @@ export const CATEGORIES: CategoryItem[] = [
     slug: 'coveralls',
     nameAr: 'الأفرول',
     subtitleAr: 'أفرولات حماية وتشغيل صناعي بخياطة ثلاثية معززة وجيوب متعددة للمصانع والورش.',
+    shortSubtitleAr: 'أفرولات حماية وتشغيل صناعي بخياطة معززة لمواقع العمل',
     seoTitleAr: 'الأفرول الصناعي والمهني | يونيفورم ستيب — Uniform Step',
     seoDescAr: 'أفرول عمل صناعي متين بألوان بيج، كحلي، رمادي، زيتي، أسود، أزرق، عنابي ورمادي غامق لمواقع العمل والمصانع.',
     fabricSpecAr: 'تويل ثقيل ٢٦٠ جم/م² بخياطة مزدوجة وسوستة معدنية مخفية',
     sizesAr: 'S · M · L · XL · 2XL · 3XL',
+    specificFilterLabel: 'أفرول',
     garmentType: 'coverall',
+    wallVariant: 'olive-green',
+    railType: 'metal',
     heroImage: HERO_IMAGES.industrial,
     products: [
       {
@@ -560,11 +591,15 @@ export const CATEGORIES: CategoryItem[] = [
     slug: 'vests',
     nameAr: 'الفيستات',
     subtitleAr: 'فيستات عملية متعددة الجيوب لفرق الإشراف واللوجستيات والأمن والعمل الميداني.',
+    shortSubtitleAr: 'فيستات إشراف ولوجستيات متعددة الجيوب بخامات مقاومة للتمزق',
     seoTitleAr: 'الفيستات العملية والميدانية | يونيفورم ستيب — Uniform Step',
     seoDescAr: 'فيستات يونيفورم متعددة الجيوب بألوان خاكي، أسود، رمادي، كحلي، بيج، رمادي فاتح، عنابي وأخضر.',
     fabricSpecAr: 'ريستوب/تويل متين ٢٤٥ جم/م² مقاوم للتمزق مع سحاب أمامي كامل',
     sizesAr: 'S · M · L · XL · 2XL · 3XL',
+    specificFilterLabel: 'فيست',
     garmentType: 'vest',
+    wallVariant: 'concrete-grey',
+    railType: 'wood',
     heroImage: HERO_IMAGES.corporate,
     products: [
       {
@@ -645,11 +680,15 @@ export const CATEGORIES: CategoryItem[] = [
     slug: 'trousers',
     nameAr: 'البناطيل',
     subtitleAr: 'بناطيل عمل وتوينو مريحة بقصات عملية وخياطة معززة تتحمل الحركة طوال اليوم.',
+    shortSubtitleAr: 'بناطيل عمل وجابردين مريحة بخياطة معززة تتحمل التشغيل اليومي',
     seoTitleAr: 'بناطيل اليونيفورم والعمل | يونيفورم ستيب — Uniform Step',
     seoDescAr: 'بناطيل يونيفورم عملية للعمل والضيافة بألوان أسود، كحلي، رمادي، زيتي، بيج، رمادي فاتح، رصاصي وبني غامق.',
     fabricSpecAr: 'جابردين وتويل مخلوط ٢٥٠ جم/م² بمرونة مريحة وحلقات حزام مقواة',
     sizesAr: '30 · 32 · 34 · 36 · 38 · 40 · 42 · 44',
+    specificFilterLabel: 'بنطلون',
     garmentType: 'trouser',
+    wallVariant: 'dark-green-grey',
+    railType: 'wood',
     heroImage: HERO_IMAGES.atelier,
     products: [
       {

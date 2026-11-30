@@ -51,21 +51,21 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       aria-labelledby="product-modal-title"
     >
       <div
-        className="relative w-full max-w-2xl bg-[#f7f5ef] rounded-2xl shadow-2xl border border-[#2f3a1c]/15 overflow-hidden"
+        className="relative w-full max-w-2xl bg-[#e9e7e2] rounded-xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="إغلاق نافذة المنتج"
-          className="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-[#efece4] hover:bg-[#e2dfd4] text-[#1f231b] flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-[#d8d6d0] hover:bg-[#cac8c1] text-[#222222] flex items-center justify-center transition-colors cursor-pointer"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         <div className="grid grid-cols-1 sm:grid-cols-2">
           {/* Square Light Grey Product Showcase */}
-          <div className="aspect-square bg-[#e8e7e2] p-8 flex items-center justify-center">
+          <div className="aspect-square bg-[#e6e4df] p-8 flex items-center justify-center">
             <GarmentIllustration
               type={category.garmentType}
               hex={product.hex}
@@ -82,7 +82,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           {/* Product Details */}
           <div className="p-6 sm:p-7 flex flex-col justify-between gap-5">
             <div className="space-y-4">
-              <div className="text-xs font-semibold text-[#565b50]">
+              <div className="text-xs font-semibold text-[#5a5a55]">
                 <span>{category.nameAr}</span>
                 <span className="mx-2" aria-hidden="true">·</span>
                 <span>يونيفورم ستيب</span>
@@ -90,20 +90,20 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
               <h2
                 id="product-modal-title"
-                className="text-2xl font-extrabold text-[#1f231b]"
+                className="text-2xl font-extrabold text-[#222222]"
               >
                 {product.nameAr}
               </h2>
 
               {/* Gender Fit Toggle */}
-              <div className="inline-flex items-center gap-1 p-1 bg-[#e8e7e2] rounded-lg">
+              <div className="inline-flex items-center gap-1 p-1 bg-[#d8d6d0] rounded-lg">
                 <button
                   type="button"
                   onClick={() => onChangeGender('men')}
                   className={`px-4 py-1.5 text-sm font-bold rounded-md transition-colors cursor-pointer ${
                     gender === 'men'
-                      ? 'bg-[#2f3a1c] text-[#efece4] shadow-xs'
-                      : 'text-[#3c4234] hover:text-[#1f231b]'
+                      ? 'bg-[#3f4a22] text-white shadow-xs'
+                      : 'text-[#3a3c35] hover:text-[#222222]'
                   }`}
                 >
                   رجالي
@@ -113,32 +113,32 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   onClick={() => onChangeGender('women')}
                   className={`px-4 py-1.5 text-sm font-bold rounded-md transition-colors cursor-pointer ${
                     gender === 'women'
-                      ? 'bg-[#2f3a1c] text-[#efece4] shadow-xs'
-                      : 'text-[#3c4234] hover:text-[#1f231b]'
+                      ? 'bg-[#3f4a22] text-white shadow-xs'
+                      : 'text-[#3a3c35] hover:text-[#222222]'
                   }`}
                 >
                   نسائي
                 </button>
               </div>
 
-              <div className="space-y-2.5 pt-2 border-t border-[#2f3a1c]/10 text-sm">
+              <div className="space-y-2.5 pt-2 border-t border-[#222222]/12 text-sm">
                 <div>
-                  <span className="font-bold text-[#2f3a1c]">الخامة: </span>
-                  <span className="text-[#4a4f44]">{category.fabricSpecAr}</span>
+                  <span className="font-bold text-[#3f4a22]">الخامة: </span>
+                  <span className="text-[#3a3c35]">{category.fabricSpecAr}</span>
                 </div>
                 <div>
-                  <span className="font-bold text-[#2f3a1c]">المقاسات المتاحة: </span>
-                  <span dir="ltr" className="text-[#4a4f44] tabular-nums inline-block">
+                  <span className="font-bold text-[#3f4a22]">المقاسات المتاحة: </span>
+                  <span dir="ltr" className="text-[#3a3c35] tabular-nums inline-block">
                     {category.sizesAr}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-[#2f3a1c]">درجة اللون:</span>
+                  <span className="font-bold text-[#3f4a22]">درجة اللون:</span>
                   <span
                     className="inline-block w-4 h-4 rounded-full border border-black/20"
                     style={{ backgroundColor: product.hex }}
                   />
-                  <span className="text-[#4a4f44]">{product.nameAr}</span>
+                  <span className="text-[#3a3c35]">{product.nameAr}</span>
                 </div>
               </div>
             </div>

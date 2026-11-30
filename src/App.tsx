@@ -27,8 +27,9 @@ const HOME_TITLE = 'يونيفورم ستيب | Uniform Step — كتالوج ا
 const HOME_DESC =
   'يونيفورم ستيب (Uniform Step) — كتالوج متكامل للملابس الموحدة واليونيفورم المهني للشركات والمصانع والمطاعم والفنادق.';
 
-function parseRouteFromLocation(): ActiveRoute {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+function parseRouteFromHash(): ActiveRoute {
+  const rawHash = window.location.hash.replace(/^#/, '');
+  const path = rawHash.replace(/\/+$/, '') || '/';
   if (path === '/help') {
     return { view: 'help' };
   }
@@ -52,12 +53,14 @@ function updateSeoMeta(title: string, description: string) {
 }
 
 export default function App() {
-  const [route, setRoute] = useState<ActiveRoute>(() => parseRouteFromLocation());
+  const [route, setRoute] = useState<ActiveRoute>(() => parseRouteFromHash());
   const [activeGender, setActiveGender] = useState<GenderTab>('men');
   const [analytics, setAnalytics] = useState<AnalyticsState>(() => loadAnalytics());
   const [dashboardOpen, setDashboardOpen] = useState(false);
 
   const emptyClickCountRef = useRef<number>(0);
+  const currentRouteRef = useRef<ActiveRoute>(route);
+  currentRouteRef.current = route;
 
   // Record visit once per browser session
   useEffect(() => {
@@ -65,10 +68,19 @@ export default function App() {
     setAnalytics(updated);
   }, []);
 
-  // Sync browser back/forward navigation
+  // Sync browser hash navigation (deep links, refresh, back/forward)
   useEffect(() => {
-    const onPopState = () => {
-      const nextRoute = parseRouteFromLocation();
+    const onHashChange = () => {
+      const nextRoute = parseRouteFromHash();
+      const prev = currentRouteRef.current;
+      const isSameRoute =
+        prev.view === nextRoute.view &&
+        (prev.view !== 'category' ||
+          nextRoute.view !== 'category' ||
+          prev.slug === nextRoute.slug);
+
+      if (isSameRoute) return;
+
       setRoute(nextRoute);
       if (nextRoute.view === 'category') {
         const cat = getCategoryBySlug(nextRoute.slug);
@@ -78,11 +90,11 @@ export default function App() {
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // If user lands directly on a category URL, record initial category view once
+  // If user lands directly on a category hash URL, record initial category view once
   const initialCategoryLoggedRef = useRef(false);
   useEffect(() => {
     if (!initialCategoryLoggedRef.current && route.view === 'category') {
@@ -141,8 +153,8 @@ export default function App() {
   }, [dashboardOpen]);
 
   const navigateToHome = useCallback(() => {
-    if (window.location.pathname !== '/') {
-      window.history.pushState({}, '', '/');
+    if (window.location.hash !== '#/' && window.location.hash !== '') {
+      window.location.hash = '#/';
     }
     setRoute({ view: 'home' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -150,7 +162,7 @@ export default function App() {
 
   const navigateToCollections = useCallback(() => {
     if (route.view !== 'home') {
-      window.history.pushState({}, '', '/');
+      window.location.hash = '#/';
       setRoute({ view: 'home' });
       window.setTimeout(() => {
         document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' });
@@ -163,18 +175,23 @@ export default function App() {
   const navigateToCategory = useCallback((slug: string) => {
     const cat = getCategoryBySlug(slug);
     if (!cat) return;
-    const targetPath = `/category/${slug}`;
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState({}, '', targetPath);
+    const targetHash = `#/category/${slug}`;
+    const alreadyOnCategory =
+      currentRouteRef.current.view === 'category' &&
+      currentRouteRef.current.slug === slug;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
     }
     setRoute({ view: 'category', slug });
-    setAnalytics(recordCategoryView(cat.slug, cat.nameAr));
+    if (!alreadyOnCategory) {
+      setAnalytics(recordCategoryView(cat.slug, cat.nameAr));
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const navigateToHelp = useCallback(() => {
-    if (window.location.pathname !== '/help') {
-      window.history.pushState({}, '', '/help');
+    if (window.location.hash !== '#/help') {
+      window.location.hash = '#/help';
     }
     setRoute({ view: 'help' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
