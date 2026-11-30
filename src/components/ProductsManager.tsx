@@ -6,7 +6,6 @@ import {
   Eye,
   EyeOff,
   Image as ImageIcon,
-  KeyRound,
   Pencil,
   Plus,
   RotateCcw,
@@ -27,15 +26,12 @@ import {
   compressImageFileToDataUrl,
   exportProductsJsonFile,
   getCatalogJsonByteSize,
-  getSavedGitHubToken,
   GITHUB_BRANCH,
   GITHUB_FILE_PATH,
   GITHUB_REPO_NAME,
   GITHUB_REPO_OWNER,
   parseImportedProductsJson,
-  publishProductsJsonToGitHub,
   SAFE_JSON_WARN_BYTES,
-  saveGitHubToken,
 } from '../utils/catalogStorage';
 import { ProductVisual } from './ProductVisual';
 
@@ -75,8 +71,6 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({
   } | null>(null);
 
   const [publishOpen, setPublishOpen] = useState(false);
-  const [ghToken, setGhToken] = useState<string>(() => getSavedGitHubToken());
-  const [isPublishing, setIsPublishing] = useState(false);
   const [isCompressingImage, setIsCompressingImage] = useState(false);
 
   const importInputRef = useRef<HTMLInputElement>(null);
@@ -271,30 +265,13 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({
     }
   };
 
-  const handlePublishClick = async () => {
-    if (!ghToken.trim()) {
-      setPublishOpen(true);
-      return;
-    }
-    setIsPublishing(true);
-    setStatusNotice(null);
-    try {
-      saveGitHubToken(ghToken);
-      await publishProductsJsonToGitHub(categories, ghToken);
-      setPublishOpen(false);
-      setStatusNotice({
-        kind: 'success',
-        text: `تم نشر public/products.json على المستودع (${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME} · ${GITHUB_BRANCH}) بنجاح. سيظهر التحديث للجميع خلال دقيقة تقريباً بعد إعادة بناء GitHub Pages.`,
-      });
-    } catch (err) {
-      setStatusNotice({
-        kind: 'error',
-        text: err instanceof Error ? err.message : 'حدث خطأ أثناء النشر على GitHub.',
-      });
-      setPublishOpen(true);
-    } finally {
-      setIsPublishing(false);
-    }
+  const handlePublishClick = () => {
+    exportProductsJsonFile(categories);
+    setPublishOpen(true);
+    setStatusNotice({
+      kind: 'success',
+      text: 'تم تنزيل ملف products.json. اتبع الخطوات بالأسفل لرفعه على GitHub.',
+    });
   };
 
   const editingCategory = editingState
@@ -365,25 +342,14 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({
             <button
               type="button"
               onClick={handlePublishClick}
-              disabled={isPublishing}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3f4a22] hover:bg-[#4a5a2a] disabled:opacity-60 text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3f4a22] hover:bg-[#4a5a2a] text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap"
             >
               <UploadCloud className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>
-                {isPublishing ? 'جاري النشر...' : 'نشر التعديلات على الموقع'}
+                نشر التعديلات على الموقع
               </span>
             </button>
 
-            {ghToken && (
-              <button
-                type="button"
-                onClick={() => setPublishOpen((v) => !v)}
-                title="إعدادات رمز GitHub"
-                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-[#3f4a22]/20 hover:bg-black/5 text-[#3f4a22] text-xs font-bold cursor-pointer"
-              >
-                <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            )}
           </div>
         </div>
 
@@ -399,21 +365,13 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({
           </div>
         )}
 
-        {/* GitHub Token Prompt / Publish Panel */}
+        {/* Publish instructions (no token stored on this site) */}
         {publishOpen && (
           <div className="p-4 rounded-xl bg-[#e9e7e2] border border-[#3f4a22]/25 space-y-3">
             <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="text-sm font-extrabold text-[#222222]">
-                  إعداد النشر المباشر إلى GitHub Pages
-                </h3>
-                <p className="text-xs text-[#5a5a55] mt-0.5 leading-relaxed">
-                  أدخل رمز الوصول الشخصي (GitHub Fine-grained Personal Access
-                  Token) بصلاحية <strong>Contents: Read and write</strong> على
-                  المستودع <code>{GITHUB_REPO_OWNER}/{GITHUB_REPO_NAME}</code>{' '}
-                  فقط. يُحفظ الرمز في هذا المتصفح فقط ولا يُدرج في الكود.
-                </p>
-              </div>
+              <h3 className="text-sm font-extrabold text-[#222222]">
+                خطوات نشر التعديلات (آمن، بدون أي رمز على الموقع)
+              </h3>
               <button
                 type="button"
                 onClick={() => setPublishOpen(false)}
@@ -423,41 +381,21 @@ export const ProductsManager: React.FC<ProductsManagerProps> = ({
                 <X className="w-4 h-4" />
               </button>
             </div>
-
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <input
-                type="password"
-                dir="ltr"
-                value={ghToken}
-                onChange={(e) => setGhToken(e.target.value)}
-                placeholder="github_pat_..."
-                className="flex-1 px-3 py-2 rounded-lg bg-white border border-[#222222]/20 text-sm text-[#222222] focus:outline-none focus:ring-2 focus:ring-[#4a5a2a]"
-              />
-              <button
-                type="button"
-                onClick={handlePublishClick}
-                disabled={isPublishing || !ghToken.trim()}
-                className="px-4 py-2 rounded-lg bg-[#3f4a22] hover:bg-[#4a5a2a] disabled:opacity-50 text-white text-xs font-bold cursor-pointer whitespace-nowrap"
-              >
-                {isPublishing ? 'جاري النشر...' : `تأكيد ونشر إلى ${GITHUB_FILE_PATH}`}
-              </button>
-              {getSavedGitHubToken() && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    saveGitHubToken('');
-                    setGhToken('');
-                    setStatusNotice({
-                      kind: 'success',
-                      text: 'تم مسح رمز GitHub المحفوظ من المتصفح.',
-                    });
-                  }}
-                  className="px-3 py-2 rounded-lg border border-red-300 bg-red-50 hover:bg-red-100 text-red-800 text-xs font-bold cursor-pointer whitespace-nowrap"
-                >
-                  مسح الرمز
-                </button>
-              )}
-            </div>
+            <ol className="list-decimal pr-5 text-xs text-[#3a3a36] leading-relaxed space-y-1">
+              <li>تم تنزيل ملف <code>products.json</code> على جهازك.</li>
+              <li>افتح صفحة الرفع أدناه وسجّل الدخول إلى GitHub بحسابك.</li>
+              <li>اسحب الملف إلى الصفحة (اسم الملف يجب أن يبقى products.json) واضغط Commit changes.</li>
+              <li>بعد دقيقة تقريباً يظهر التحديث لكل الزوار.</li>
+            </ol>
+            <a
+              href={`https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}/upload/${GITHUB_BRANCH}/public`}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="ltr"
+              className="inline-block px-4 py-2 rounded-lg bg-[#3f4a22] hover:bg-[#4a5a2a] text-white text-xs font-bold"
+            >
+              فتح صفحة الرفع على GitHub ({GITHUB_FILE_PATH})
+            </a>
           </div>
         )}
 
