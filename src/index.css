@@ -36,7 +36,6 @@
 }
 
 .concrete-surface {
-  position: relative;
   background-color: #e9e7e2;
   background-image:
     radial-gradient(circle at 0% 50%, rgba(185, 182, 174, 0.35) 0%, transparent 28%),

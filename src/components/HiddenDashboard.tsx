@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { BarChart3, Download, Package, RotateCcw, X } from 'lucide-react';
 import { CategoryItem } from '../data/catalog';
 import { AnalyticsState } from '../utils/analytics';
@@ -51,7 +52,17 @@ export const HiddenDashboard: React.FC<HiddenDashboardProps> = ({
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+    };
   }, [onClose]);
 
   const totalCategoryViews = Object.values(analytics.categoryViews).reduce(
@@ -64,10 +75,11 @@ export const HiddenDashboard: React.FC<HiddenDashboardProps> = ({
     ...categories.map((c) => analytics.categoryViews[c.slug] || 0)
   );
 
-  return (
+  return createPortal(
     <div
       data-modal="true"
-      className="fixed inset-0 z-50 bg-[#e9e7e2] concrete-surface overflow-y-auto"
+      style={{ position: 'fixed', inset: 0, zIndex: 9999 }}
+      className="fixed inset-0 z-[9999] bg-[#e9e7e2] concrete-surface overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="لوحة إدارة وإحصائيات يونيفورم ستيب"
@@ -306,6 +318,7 @@ export const HiddenDashboard: React.FC<HiddenDashboardProps> = ({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
