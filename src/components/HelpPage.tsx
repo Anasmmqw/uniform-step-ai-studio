@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import {
   BRAND_PHONE,
-  BRAND_TEL_URL,
   BRAND_WHATSAPP_URL,
 } from '../data/catalog';
 
@@ -168,8 +167,10 @@ export const HelpPage: React.FC<HelpPageProps> = ({
               <span>واتساب مباشر</span>
             </a>
             <a
-              href={BRAND_TEL_URL}
-              onClick={() => onContactClick('صفحة المساعدة - اتصال')}
+              href={BRAND_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => onContactClick('صفحة المساعدة - واتساب (الرقم)')}
               data-contact-btn="true"
               dir="ltr"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/30 hover:bg-white/10 text-white font-bold text-sm tabular-nums transition-colors whitespace-nowrap"

@@ -312,16 +312,20 @@ export const CategoryRackHero: React.FC<CategoryRackHeroProps> = ({
         />
 
         {/* 8 Hanging Garments in Category's Exact Product Colors */}
-        {category.products.map((product, idx) => (
-          <HangingGarment
-            key={product.id}
-            type={category.garmentType}
-            product={product}
-            railType={category.railType}
-            x={positions[idx] ?? 90 + idx * 115}
-            shadowId={shadowId}
-          />
-        ))}
+        {[...category.products]
+          .filter((p) => p.visible !== false)
+          .sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999))
+          .slice(0, 8)
+          .map((product, idx) => (
+            <HangingGarment
+              key={product.id}
+              type={category.garmentType}
+              product={product}
+              railType={category.railType}
+              x={positions[idx] ?? 90 + idx * 115}
+              shadowId={shadowId}
+            />
+          ))}
       </svg>
 
       {/* Dark Gradient Overlay for Crisp White Typography */}

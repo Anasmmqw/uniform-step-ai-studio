@@ -5,7 +5,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { CATEGORIES, GenderTab, getCategoryBySlug } from './data/catalog';
+import { CategoryItem, GenderTab, getCategoryBySlug } from './data/catalog';
 import { ActiveRoute, Navbar } from './components/Navbar';
 import { HomePage } from './components/HomePage';
 import { CategoryPage } from './components/CategoryPage';
@@ -22,12 +22,18 @@ import {
   recordVisitOncePerSession,
   resetAnalytics,
 } from './utils/analytics';
+import {
+  fetchPublicProductsJson,
+  getDefaultCategories,
+  loadLocalCatalogOverride,
+  saveLocalCatalog,
+} from './utils/catalogStorage';
 
 const HOME_TITLE = 'يونيفورم ستيب | Uniform Step — كتالوج اليونيفورم والملابس الموحدة';
 const HOME_DESC =
   'يونيفورم ستيب (Uniform Step) — كتالوج متكامل للملابس الموحدة واليونيفورم المهني للشركات والمصانع والمطاعم والفنادق.';
 
-function parseRouteFromHash(): ActiveRoute {
+function parseRouteFromHash(categoriesList?: CategoryItem[]): ActiveRoute {
   const rawHash = window.location.hash.replace(/^#/, '');
   const path = rawHash.replace(/\/+$/, '') || '/';
   if (path === '/help') {
@@ -35,7 +41,10 @@ function parseRouteFromHash(): ActiveRoute {
   }
   if (path.startsWith('/category/')) {
     const slug = path.slice('/category/'.length);
-    if (getCategoryBySlug(slug)) {
+    const found = categoriesList
+      ? categoriesList.find((c) => c.slug === slug)
+      : getCategoryBySlug(slug);
+    if (found) {
       return { view: 'category', slug };
     }
   }
@@ -53,6 +62,9 @@ function updateSeoMeta(title: string, description: string) {
 }
 
 export default function App() {
+  const [categories, setCategories] = useState<CategoryItem[]>(
+    () => loadLocalCatalogOverride() || getDefaultCategories()
+  );
   const [route, setRoute] = useState<ActiveRoute>(() => parseRouteFromHash());
   const [activeGender, setActiveGender] = useState<GenderTab>('men');
   const [analytics, setAnalytics] = useState<AnalyticsState>(() => loadAnalytics());
@@ -61,6 +73,23 @@ export default function App() {
   const emptyClickCountRef = useRef<number>(0);
   const currentRouteRef = useRef<ActiveRoute>(route);
   currentRouteRef.current = route;
+  const categoriesRef = useRef<CategoryItem[]>(categories);
+  categoriesRef.current = categories;
+
+  // Load ./products.json and apply localStorage edits on top
+  useEffect(() => {
+    let cancelled = false;
+    fetchPublicProductsJson().then((remoteCats) => {
+      if (cancelled || !remoteCats) return;
+      const localOverride = loadLocalCatalogOverride();
+      if (!localOverride) {
+        setCategories(remoteCats);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Record visit once per browser session
   useEffect(() => {
@@ -71,7 +100,7 @@ export default function App() {
   // Sync browser hash navigation (deep links, refresh, back/forward)
   useEffect(() => {
     const onHashChange = () => {
-      const nextRoute = parseRouteFromHash();
+      const nextRoute = parseRouteFromHash(categoriesRef.current);
       const prev = currentRouteRef.current;
       const isSameRoute =
         prev.view === nextRoute.view &&
@@ -83,7 +112,7 @@ export default function App() {
 
       setRoute(nextRoute);
       if (nextRoute.view === 'category') {
-        const cat = getCategoryBySlug(nextRoute.slug);
+        const cat = categoriesRef.current.find((c) => c.slug === nextRoute.slug);
         if (cat) {
           setAnalytics(recordCategoryView(cat.slug, cat.nameAr));
         }
@@ -99,7 +128,7 @@ export default function App() {
   useEffect(() => {
     if (!initialCategoryLoggedRef.current && route.view === 'category') {
       initialCategoryLoggedRef.current = true;
-      const cat = getCategoryBySlug(route.slug);
+      const cat = categoriesRef.current.find((c) => c.slug === route.slug);
       if (cat) {
         setAnalytics(recordCategoryView(cat.slug, cat.nameAr));
       }
@@ -109,7 +138,7 @@ export default function App() {
   // Update SEO document title & meta description per route
   useEffect(() => {
     if (route.view === 'category') {
-      const cat = getCategoryBySlug(route.slug);
+      const cat = categories.find((c) => c.slug === route.slug);
       if (cat) {
         updateSeoMeta(cat.seoTitleAr, cat.seoDescAr);
         return;
@@ -123,7 +152,7 @@ export default function App() {
       return;
     }
     updateSeoMeta(HOME_TITLE, HOME_DESC);
-  }, [route]);
+  }, [route, categories]);
 
   // Hidden Dashboard trigger: 10 consecutive clicks on empty page areas
   useEffect(() => {
@@ -173,7 +202,7 @@ export default function App() {
   }, [route.view]);
 
   const navigateToCategory = useCallback((slug: string) => {
-    const cat = getCategoryBySlug(slug);
+    const cat = categoriesRef.current.find((c) => c.slug === slug);
     if (!cat) return;
     const targetHash = `#/category/${slug}`;
     const alreadyOnCategory =
@@ -201,8 +230,8 @@ export default function App() {
     (gender: GenderTab) => {
       setActiveGender(gender);
       if (route.view === 'home' || route.view === 'help') {
-        const firstSlug = CATEGORIES[0].slug;
-        navigateToCategory(firstSlug);
+        const firstSlug = categoriesRef.current[0]?.slug;
+        if (firstSlug) navigateToCategory(firstSlug);
       }
     },
     [route.view, navigateToCategory]
@@ -216,11 +245,18 @@ export default function App() {
     setAnalytics(resetAnalytics());
   }, []);
 
+  const handleUpdateCategories = useCallback((next: CategoryItem[]) => {
+    setCategories(next);
+    saveLocalCatalog(next);
+  }, []);
+
   const activeCategory =
-    route.view === 'category' ? getCategoryBySlug(route.slug) : undefined;
+    route.view === 'category'
+      ? categories.find((c) => c.slug === route.slug)
+      : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col concrete-surface text-[#1f231b]">
+    <div className="min-h-screen flex flex-col concrete-surface text-[#222222]">
       <Navbar
         route={route}
         activeGender={activeGender}
@@ -237,6 +273,7 @@ export default function App() {
             <CategoryPage
               key={activeCategory.slug}
               category={activeCategory}
+              allCategories={categories}
               activeGender={activeGender}
               onChangeGender={setActiveGender}
               onBackHome={navigateToHome}
@@ -252,6 +289,7 @@ export default function App() {
           ) : (
             <HomePage
               key="home"
+              categories={categories}
               onSelectCategory={navigateToCategory}
             />
           )}
@@ -259,6 +297,7 @@ export default function App() {
       </main>
 
       <Footer
+        categories={categories}
         onSelectCategory={navigateToCategory}
         onNavigateHelp={navigateToHelp}
         onContactClick={handleContactClick}
@@ -269,6 +308,8 @@ export default function App() {
       {dashboardOpen && (
         <HiddenDashboard
           analytics={analytics}
+          categories={categories}
+          onUpdateCategories={handleUpdateCategories}
           onReset={handleResetAnalytics}
           onExportJson={exportAnalyticsJson}
           onClose={() => setDashboardOpen(false)}

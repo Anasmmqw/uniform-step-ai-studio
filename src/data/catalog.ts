@@ -9,16 +9,54 @@ export type GarmentType =
   | 'trouser';
 
 export type GenderTab = 'men' | 'women';
+export type ProductGenderScope = 'both' | 'men' | 'women';
 
 export interface ProductItem {
   id: string;
   nameAr: string;
+  descriptionAr?: string;
+  price?: string;
+  colorsText?: string;
+  imageUrl?: string;
+  visible?: boolean;
+  sortOrder?: number;
+  genderScope?: ProductGenderScope;
   hex: string;
   shadeHex: string;
   stitchHex: string;
   buttonHex: string;
   pipingHex?: string;
   isDark: boolean;
+}
+
+export function deriveColorVariants(hex: string): {
+  hex: string;
+  shadeHex: string;
+  stitchHex: string;
+  buttonHex: string;
+  isDark: boolean;
+} {
+  const clean = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#4a5a2a';
+  const r = parseInt(clean.slice(1, 3), 16);
+  const g = parseInt(clean.slice(3, 5), 16);
+  const b = parseInt(clean.slice(5, 7), 16);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  const isDark = luminance < 0.52;
+
+  const shift = (c: number, delta: number) =>
+    Math.max(0, Math.min(255, Math.round(c + delta)))
+      .toString(16)
+      .padStart(2, '0');
+
+  const shadeHex = `#${shift(r, -24)}${shift(g, -24)}${shift(b, -24)}`;
+  const stitchHex = isDark
+    ? `#${shift(r, 34)}${shift(g, 34)}${shift(b, 34)}`
+    : `#${shift(r, -42)}${shift(g, -42)}${shift(b, -42)}`;
+  const buttonHex = isDark
+    ? `#${shift(r, -16)}${shift(g, -16)}${shift(b, -16)}`
+    : `#${shift(r, -65)}${shift(g, -65)}${shift(b, -65)}`;
+
+  return { hex: clean, shadeHex, stitchHex, buttonHex, isDark };
 }
 
 export type WallVariant = 'concrete-grey' | 'olive-green' | 'dark-green-grey';
@@ -41,9 +79,8 @@ export interface CategoryItem {
   products: ProductItem[];
 }
 
-export const BRAND_PHONE = '01013198600';
-export const BRAND_WHATSAPP_URL = 'https://wa.me/201013198600';
-export const BRAND_TEL_URL = 'tel:01013198600';
+export const BRAND_PHONE = '01094277093';
+export const BRAND_WHATSAPP_URL = 'https://wa.me/201094277093';
 
 export const HERO_IMAGES = {
   atelier: '/src/assets/images/hero_uniform_atelier_1796043845851.jpg',

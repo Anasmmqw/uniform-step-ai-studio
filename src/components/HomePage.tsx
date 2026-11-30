@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { CATEGORIES } from '../data/catalog';
+import { CategoryItem } from '../data/catalog';
 import { CategoryRackHero } from './CategoryRackHero';
 
 interface HomePageProps {
+  categories: CategoryItem[];
   onSelectCategory: (slug: string) => void;
 }
 
@@ -19,7 +20,15 @@ const COLLAGE_SPANS = [
   'lg:col-span-5',
 ];
 
-export const HomePage: React.FC<HomePageProps> = ({ onSelectCategory }) => {
+export const HomePage: React.FC<HomePageProps> = ({
+  categories,
+  onSelectCategory,
+}) => {
+  const totalVisible = categories.reduce(
+    (sum, cat) => sum + cat.products.filter((p) => p.visible !== false).length,
+    0
+  );
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 6 }}
@@ -39,7 +48,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCategory }) => {
           </p>
         </div>
         <div className="text-xs font-bold text-[#3f4a22] tabular-nums">
-          ٨ أقسام · ٦٤ موديل
+          {categories.length} أقسام · {totalVisible} موديل
         </div>
       </div>
 
@@ -49,7 +58,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onSelectCategory }) => {
         aria-label="أقسام الكتالوج الثمانية"
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5"
       >
-        {CATEGORIES.map((category, index) => (
+        {categories.map((category, index) => (
           <motion.a
             key={category.slug}
             href={`#/category/${category.slug}`}

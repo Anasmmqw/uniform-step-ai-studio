@@ -2,13 +2,12 @@ import React, { useEffect } from 'react';
 import { MessageCircle, Phone, X } from 'lucide-react';
 import {
   BRAND_PHONE,
-  BRAND_TEL_URL,
   BRAND_WHATSAPP_URL,
   CategoryItem,
   GenderTab,
   ProductItem,
 } from '../data/catalog';
-import { GarmentIllustration } from './GarmentIllustration';
+import { ProductVisual } from './ProductVisual';
 
 interface ProductModalProps {
   category: CategoryItem;
@@ -65,15 +64,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2">
           {/* Square Light Grey Product Showcase */}
-          <div className="aspect-square bg-[#e6e4df] p-8 flex items-center justify-center">
-            <GarmentIllustration
-              type={category.garmentType}
-              hex={product.hex}
-              shadeHex={product.shadeHex}
-              stitchHex={product.stitchHex}
-              buttonHex={product.buttonHex}
-              pipingHex={product.pipingHex}
-              isDark={product.isDark}
+          <div className="aspect-square bg-[#e6e4df] p-8 flex items-center justify-center overflow-hidden">
+            <ProductVisual
+              garmentType={category.garmentType}
+              product={product}
               gender={gender}
               className="w-full h-full max-w-[260px] max-h-[260px]"
             />
@@ -88,12 +82,25 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <span>يونيفورم ستيب</span>
               </div>
 
-              <h2
-                id="product-modal-title"
-                className="text-2xl font-extrabold text-[#222222]"
-              >
-                {product.nameAr}
-              </h2>
+              <div className="space-y-1">
+                <h2
+                  id="product-modal-title"
+                  className="text-2xl font-extrabold text-[#222222]"
+                >
+                  {product.nameAr}
+                </h2>
+                {product.price && (
+                  <div className="text-base font-extrabold text-[#3f4a22] tabular-nums">
+                    {product.price}
+                  </div>
+                )}
+              </div>
+
+              {product.descriptionAr && (
+                <p className="text-sm text-[#3a3c35] leading-relaxed">
+                  {product.descriptionAr}
+                </p>
+              )}
 
               {/* Gender Fit Toggle */}
               <div className="inline-flex items-center gap-1 p-1 bg-[#d8d6d0] rounded-lg">
@@ -133,12 +140,14 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-[#3f4a22]">درجة اللون:</span>
+                  <span className="font-bold text-[#3f4a22]">الألوان:</span>
                   <span
-                    className="inline-block w-4 h-4 rounded-full border border-black/20"
+                    className="inline-block w-4 h-4 rounded-full border border-black/20 shrink-0"
                     style={{ backgroundColor: product.hex }}
                   />
-                  <span className="text-[#3a3c35]">{product.nameAr}</span>
+                  <span className="text-[#3a3c35]">
+                    {product.colorsText || product.nameAr}
+                  </span>
                 </div>
               </div>
             </div>
@@ -149,25 +158,27 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() =>
-                  onContactClick(`استفسار منتج: ${product.nameAr} (${genderLabel})`)
+                  onContactClick(`اطلب عبر واتساب: ${product.nameAr} (${genderLabel})`)
                 }
                 data-contact-btn="true"
                 className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#4a5a2a] hover:bg-[#2f3a1c] text-[#efece4] font-bold text-sm transition-colors"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>اطلب عرض سعر عبر واتساب</span>
+                <span>اطلب عبر واتساب</span>
               </a>
               <a
-                href={BRAND_TEL_URL}
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() =>
-                  onContactClick(`اتصال من نافذة المنتج: ${product.nameAr}`)
+                  onContactClick(`واتساب من نافذة المنتج: ${product.nameAr}`)
                 }
                 data-contact-btn="true"
                 className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-[#2f3a1c]/25 hover:bg-[#2f3a1c]/5 text-[#2f3a1c] font-bold text-sm transition-colors"
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span dir="ltr" className="tabular-nums">
-                  اتصال مباشر {BRAND_PHONE}
+                  واتساب مباشر {BRAND_PHONE}
                 </span>
               </a>
             </div>

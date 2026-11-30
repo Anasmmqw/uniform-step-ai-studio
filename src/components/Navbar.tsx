@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
-import { BRAND_PHONE, BRAND_TEL_URL, GenderTab } from '../data/catalog';
+import { BRAND_PHONE, BRAND_WHATSAPP_URL, GenderTab } from '../data/catalog';
 import { CamoLogo } from './CamoLogo';
 
 export type ActiveRoute =
@@ -115,7 +115,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </nav>
 
-        {/* Left (RTL End): Small Links (المساعدة، اتصل بنا) + Phone 01013198600 */}
+        {/* Left (RTL End): Small Links (المساعدة، اتصل بنا) + Phone 01094277093 */}
         <div className="flex items-center gap-4 sm:gap-5 shrink-0">
           <div className="hidden sm:flex items-center gap-4 text-xs text-[#4a4c45]">
             <button
@@ -137,8 +137,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <a
-            href={BRAND_TEL_URL}
-            onClick={() => onContactClick('الشريط العلوي - هاتف')}
+            href={BRAND_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => onContactClick('الشريط العلوي - واتساب')}
             data-contact-btn="true"
             dir="ltr"
             className="inline-flex items-center gap-1.5 text-sm font-bold text-[#3f4a22] hover:text-[#222222] tabular-nums transition-colors whitespace-nowrap shrink-0"

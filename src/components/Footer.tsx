@@ -2,19 +2,20 @@ import React from 'react';
 import { Mail, MessageCircle, Phone } from 'lucide-react';
 import {
   BRAND_PHONE,
-  BRAND_TEL_URL,
   BRAND_WHATSAPP_URL,
-  CATEGORIES,
+  CategoryItem,
 } from '../data/catalog';
 import { CamoLogo } from './CamoLogo';
 
 interface FooterProps {
+  categories: CategoryItem[];
   onSelectCategory: (slug: string) => void;
   onNavigateHelp: () => void;
   onContactClick: (source: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
+  categories,
   onSelectCategory,
   onNavigateHelp,
   onContactClick,
@@ -50,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div>
               <h3 className="text-sm font-bold text-white mb-3">أقسام الكتالوج</h3>
               <ul className="space-y-2 text-xs sm:text-sm text-[#d6d4c9]">
-                {CATEGORIES.slice(0, 4).map((cat) => (
+                {categories.slice(0, 4).map((cat) => (
                   <li key={cat.slug}>
                     <a
                       href={`#/category/${cat.slug}`}
@@ -70,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div>
               <h3 className="text-sm font-bold text-white mb-3">المزيد</h3>
               <ul className="space-y-2 text-xs sm:text-sm text-[#d6d4c9]">
-                {CATEGORIES.slice(4).map((cat) => (
+                {categories.slice(4).map((cat) => (
                   <li key={cat.slug}>
                     <a
                       href={`#/category/${cat.slug}`}
@@ -103,8 +104,10 @@ export const Footer: React.FC<FooterProps> = ({
               اتصل بنا
             </div>
             <a
-              href={BRAND_TEL_URL}
-              onClick={() => onContactClick('الفوتر - الرقم الكبير')}
+              href={BRAND_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => onContactClick('الفوتر - الرقم الكبير (واتساب)')}
               data-contact-btn="true"
               dir="ltr"
               className="inline-flex items-center gap-2.5 text-3xl sm:text-4xl font-extrabold text-white hover:text-[#e5e3d8] tabular-nums transition-colors"
