@@ -1,0 +1,6 @@
+{
+  "name": "Uniform Step — يونيفورم ستيب",
+  "description": "كتالوج يونيفورم ستيب للملابس الموحدة واليونيفورم الاحترافي للشركات والمصانع والفنادق والمطاعم.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
