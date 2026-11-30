@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MessageCircle, Phone } from 'lucide-react';
+import { MessageCircle, Phone } from 'lucide-react';
 import {
   BRAND_PHONE,
   BRAND_WHATSAPP_URL,
@@ -34,16 +34,6 @@ export const Footer: React.FC<FooterProps> = ({
               كتالوج يونيفورم ستيب لتصنيع وتوريد الزي الموحد للشركات والمصانع
               والفنادق والمطاعم بخامات عالية الثبات.
             </p>
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-[#dedcd2]">
-              <Mail className="w-4 h-4 text-[#c7d3a6] shrink-0" aria-hidden="true" />
-              <a
-                href="mailto:orders@uniformstep.eg"
-                dir="ltr"
-                className="hover:text-white transition-colors"
-              >
-                orders@uniformstep.eg
-              </a>
-            </div>
           </div>
 
           {/* Small Link Columns */}
